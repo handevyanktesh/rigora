@@ -7,6 +7,7 @@ import ProductList from "./pages/ProductList";
 import ProductDetail from "./pages/ProductDetail";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Cart from "./pages/Cart";
+import Wishlist from "./pages/Wishlist";
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
         <Route path="/products" element={<ProductList />} />
         <Route path="/products/:id" element={<ProductDetail />} />
         <Route path="/cart" element={<ProtectedRoute><Cart /></ProtectedRoute>}/>
+        <Route path="/wishlist" element={<ProtectedRoute><Wishlist /></ProtectedRoute>}/>
       </Routes>
     </>
   );
