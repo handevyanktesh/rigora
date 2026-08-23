@@ -9,6 +9,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import Cart from "./pages/Cart";
 import Wishlist from "./pages/Wishlist";
 import BuildsList from "./pages/BuildsList";
+import BuildEditor from "./pages/BuildEditor";
 
 function App() {
   return (
@@ -23,6 +24,8 @@ function App() {
         <Route path="/cart" element={<ProtectedRoute><Cart /></ProtectedRoute>} />
         <Route path="/wishlist" element={<ProtectedRoute><Wishlist /></ProtectedRoute>} />
         <Route path="/builds" element={<ProtectedRoute><BuildsList /></ProtectedRoute> }/>
+        <Route path="/builds/new" element={<ProtectedRoute><BuildEditor /></ProtectedRoute>} />
+        <Route path="/builds/:id" element={<ProtectedRoute><BuildEditor /></ProtectedRoute>} />
       </Routes>
     </>
   );
