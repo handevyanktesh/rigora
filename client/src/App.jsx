@@ -8,6 +8,7 @@ import ProductDetail from "./pages/ProductDetail";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Cart from "./pages/Cart";
 import Wishlist from "./pages/Wishlist";
+import BuildsList from "./pages/BuildsList";
 
 function App() {
   return (
@@ -19,8 +20,9 @@ function App() {
         <Route path="/register" element={<Register />} />
         <Route path="/products" element={<ProductList />} />
         <Route path="/products/:id" element={<ProductDetail />} />
-        <Route path="/cart" element={<ProtectedRoute><Cart /></ProtectedRoute>}/>
-        <Route path="/wishlist" element={<ProtectedRoute><Wishlist /></ProtectedRoute>}/>
+        <Route path="/cart" element={<ProtectedRoute><Cart /></ProtectedRoute>} />
+        <Route path="/wishlist" element={<ProtectedRoute><Wishlist /></ProtectedRoute>} />
+        <Route path="/builds" element={<ProtectedRoute><BuildsList /></ProtectedRoute> }/>
       </Routes>
     </>
   );
