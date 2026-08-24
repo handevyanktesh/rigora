@@ -20,6 +20,7 @@ const Navbar = () => {
             <Link to="/cart">Cart</Link>
             <Link to="/wishlist">Wishlist</Link>
             <Link to="/builds">Builds</Link>
+            <Link to="/builds">AI Builder</Link>
             <span>Hi, {user.name}</span>
             <button onClick={handleLogout} className="bg-red-600 px-3 py-1 rounded">
               Logout

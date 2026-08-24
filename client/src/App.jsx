@@ -10,6 +10,7 @@ import Cart from "./pages/Cart";
 import Wishlist from "./pages/Wishlist";
 import BuildsList from "./pages/BuildsList";
 import BuildEditor from "./pages/BuildEditor";
+import AiBuilder from "./pages/AiBuilder";
 
 function App() {
   return (
@@ -26,6 +27,7 @@ function App() {
         <Route path="/builds" element={<ProtectedRoute><BuildsList /></ProtectedRoute> }/>
         <Route path="/builds/new" element={<ProtectedRoute><BuildEditor /></ProtectedRoute>} />
         <Route path="/builds/:id" element={<ProtectedRoute><BuildEditor /></ProtectedRoute>} />
+        <Route path="/ai-builder" element={<ProtectedRoute><AiBuilder /></ProtectedRoute>}/>
       </Routes>
     </>
   );
