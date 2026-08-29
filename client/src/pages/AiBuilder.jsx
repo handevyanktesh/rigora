@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import API from "../api/axios";
 import ProductCard from "../components/ProductCard";
 
@@ -11,10 +12,15 @@ const AiBuilder = () => {
   const [error, setError] = useState("");
   const [result, setResult] = useState(null);
 
+  const [buildName, setBuildName] = useState("");
+  const [saveMessage, setSaveMessage] = useState("");
+  const [saving, setSaving] = useState(false);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
     setResult(null);
+    setSaveMessage("");
 
     if (!budget || Number(budget) <= 0) {
       setError("Please enter a valid budget");
@@ -32,6 +38,27 @@ const AiBuilder = () => {
       setError(err.response?.data?.message || "Failed to generate build suggestion");
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleSaveBuild = async () => {
+    if (!buildName.trim()) {
+      setError("Please enter a name for this build");
+      return;
+    }
+    try {
+      setSaving(true);
+      setError("");
+      await API.post("/builds", {
+        name: buildName,
+        components: result.picks,
+      });
+      setSaveMessage("Build saved! View it in Your Saved Builds.");
+      setBuildName("");
+    } catch (err) {
+      setError(err.response?.data?.message || "Failed to save build");
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -105,6 +132,29 @@ const AiBuilder = () => {
               ))}
             </ul>
           </div>
+
+          {/* Save build section */}
+          <div className="border rounded p-4 mb-6 flex flex-wrap items-center gap-3">
+            <input
+              type="text"
+              placeholder="Name this build (e.g. My AI Gaming PC)"
+              value={buildName}
+              onChange={(e) => setBuildName(e.target.value)}
+              className="border p-2 rounded flex-1 min-w-[200px]"
+            />
+            <button
+              onClick={handleSaveBuild}
+              disabled={saving}
+              className="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 disabled:opacity-50"
+            >
+              {saving ? "Saving..." : "Save This Build"}
+            </button>
+          </div>
+          {saveMessage && (
+            <p className="text-green-600 mb-4">
+              {saveMessage} <Link to="/builds" className="underline">Go there</Link>
+            </p>
+          )}
 
           {/* Recommended products */}
           <h3 className="font-semibold mb-3">Recommended Build</h3>
