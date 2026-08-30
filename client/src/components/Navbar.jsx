@@ -22,6 +22,7 @@ const Navbar = () => {
             <Link to="/builds">Builds</Link>
             <Link to="/ai-builder">AI Builder</Link>
             <Link to="/dashboard">Dashboard</Link>
+            {user.role === "admin" && <Link to="/admin">Admin</Link>}
             <span>Hi, {user.name}</span>
             <button onClick={handleLogout} className="bg-red-600 px-3 py-1 rounded">
               Logout

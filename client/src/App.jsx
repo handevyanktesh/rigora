@@ -12,6 +12,7 @@ import BuildsList from "./pages/BuildsList";
 import BuildEditor from "./pages/BuildEditor";
 import AiBuilder from "./pages/AiBuilder";
 import Dashboard from "./pages/Dashboard";
+import AdminPanel from "./pages/AdminPanel";
 
 function App() {
   return (
@@ -30,6 +31,7 @@ function App() {
         <Route path="/builds/:id" element={<ProtectedRoute><BuildEditor /></ProtectedRoute>} />
         <Route path="/ai-builder" element={<ProtectedRoute><AiBuilder /></ProtectedRoute>}/>
         <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>}/>
+        <Route path="/admin" element={<ProtectedRoute adminOnly><AdminPanel /></ProtectedRoute>}/>
       </Routes>
     </>
   );
