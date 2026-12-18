@@ -21,8 +21,14 @@ const Dashboard = () => {
     fetchDashboard();
   }, []);
 
-  if (loading) return <p className="p-8 text-center">Loading dashboard...</p>;
-  if (error) return <p className="p-8 text-center text-red-600">{error}</p>;
+  if (loading) {
+    return (
+      <div className="flex justify-center py-24">
+        <div className="w-8 h-8 border-2 border-cyan-500 border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
+  }
+  if (error) return <p className="p-8 text-center text-rose-400">{error}</p>;
 
   const countComponents = (components) => {
     if (!components) return 0;
@@ -30,45 +36,82 @@ const Dashboard = () => {
   };
 
   return (
-    <div className="p-8 max-w-4xl mx-auto">
-      <h1 className="text-2xl font-bold mb-6">Welcome back, {data.name}</h1>
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+      <div className="flex flex-wrap justify-between items-center gap-4 mb-8">
+        <div>
+          <h1 className="text-3xl font-bold text-white">Welcome back, {data.name}</h1>
+          <p className="text-slate-400 text-sm mt-1">Overview of your builds, cart, and saved parts.</p>
+        </div>
+        <div className="flex gap-2">
+          <Link
+            to="/ai-builder"
+            className="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-sm font-semibold px-4 py-2 rounded-lg transition-colors"
+          >
+            AI Builder
+          </Link>
+          <Link
+            to="/builds/new"
+            className="bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-sm font-semibold px-4 py-2 rounded-lg transition-colors"
+          >
+            + New Build
+          </Link>
+        </div>
+      </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
-        <Link to="/cart" className="border rounded-lg p-6 text-center hover:shadow-md">
-          <p className="text-3xl font-bold text-blue-600">{data.cartCount}</p>
-          <p className="text-gray-500 mt-1">Items in Cart</p>
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
+        <Link
+          to="/cart"
+          className="bg-slate-900/70 border border-slate-800 hover:border-cyan-500/50 rounded-xl p-6 transition-colors"
+        >
+          <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Items in Cart</p>
+          <p className="text-4xl font-extrabold text-cyan-400 mt-2">{data.cartCount}</p>
         </Link>
-        <Link to="/wishlist" className="border rounded-lg p-6 text-center hover:shadow-md">
-          <p className="text-3xl font-bold text-blue-600">{data.wishlistCount}</p>
-          <p className="text-gray-500 mt-1">Wishlist Items</p>
+        <Link
+          to="/wishlist"
+          className="bg-slate-900/70 border border-slate-800 hover:border-cyan-500/50 rounded-xl p-6 transition-colors"
+        >
+          <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Wishlist Items</p>
+          <p className="text-4xl font-extrabold text-cyan-400 mt-2">{data.wishlistCount}</p>
         </Link>
-        <Link to="/builds" className="border rounded-lg p-6 text-center hover:shadow-md">
-          <p className="text-3xl font-bold text-blue-600">{data.buildsCount}</p>
-          <p className="text-gray-500 mt-1">Saved Builds</p>
+        <Link
+          to="/builds"
+          className="bg-slate-900/70 border border-slate-800 hover:border-cyan-500/50 rounded-xl p-6 transition-colors"
+        >
+          <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Saved Builds</p>
+          <p className="text-4xl font-extrabold text-cyan-400 mt-2">{data.buildsCount}</p>
         </Link>
       </div>
 
       <div className="flex justify-between items-center mb-4">
-        <h2 className="text-xl font-semibold">Recent Builds</h2>
-        <Link to="/builds" className="text-blue-600 text-sm hover:underline">View all</Link>
+        <h2 className="text-xl font-semibold text-white">Recent Builds</h2>
+        <Link to="/builds" className="text-cyan-400 text-sm hover:text-cyan-300">
+          View all →
+        </Link>
       </div>
 
       {data.recentBuilds.length === 0 ? (
-        <p className="text-gray-500">
-          No builds yet. <Link to="/builds/new" className="text-blue-600">Start one</Link> or{" "}
-          <Link to="/ai-builder" className="text-blue-600">try the AI Builder</Link>.
-        </p>
+        <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-8 text-center text-slate-400 text-sm">
+          No builds yet.{" "}
+          <Link to="/builds/new" className="text-cyan-400 hover:underline">
+            Start one manually
+          </Link>{" "}
+          or{" "}
+          <Link to="/ai-builder" className="text-cyan-400 hover:underline">
+            try the AI Builder
+          </Link>
+          .
+        </div>
       ) : (
         <div className="flex flex-col gap-3">
           {data.recentBuilds.map((build) => (
             <Link
               key={build._id}
               to={`/builds/${build._id}`}
-              className="border rounded p-4 flex justify-between items-center hover:shadow-sm"
+              className="bg-slate-900/70 border border-slate-800 hover:border-cyan-500/40 rounded-xl p-4 flex justify-between items-center transition-colors"
             >
-              <span className="font-medium">{build.name}</span>
-              <span className="text-gray-500 text-sm">
-                {countComponents(build.components)}/8 components
+              <span className="font-medium text-white">{build.name}</span>
+              <span className="text-cyan-400 text-xs font-semibold bg-cyan-500/10 border border-cyan-500/20 px-2.5 py-1 rounded-md">
+                {countComponents(build.components)} / 8 components
               </span>
             </Link>
           ))}

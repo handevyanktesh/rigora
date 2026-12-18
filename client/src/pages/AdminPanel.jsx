@@ -35,67 +35,83 @@ const AdminPanel = () => {
   };
 
   return (
-    <div className="p-8 max-w-4xl mx-auto">
-      <h1 className="text-2xl font-bold mb-6">Admin Panel</h1>
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+      <h1 className="text-3xl font-bold text-white mb-6">Admin Panel</h1>
 
-      <div className="flex gap-4 border-b mb-6">
+      <div className="flex gap-2 border-b border-slate-800 mb-6">
         <button
           onClick={() => setActiveTab("users")}
-          className={`pb-2 px-2 ${activeTab === "users" ? "border-b-2 border-blue-600 font-semibold" : "text-gray-500"}`}
+          className={`pb-3 px-4 text-sm font-medium border-b-2 transition-colors ${
+            activeTab === "users"
+              ? "border-cyan-400 text-cyan-300"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
         >
           Users
         </button>
         <button
           onClick={() => setActiveTab("products")}
-          className={`pb-2 px-2 ${activeTab === "products" ? "border-b-2 border-blue-600 font-semibold" : "text-gray-500"}`}
+          className={`pb-3 px-4 text-sm font-medium border-b-2 transition-colors ${
+            activeTab === "products"
+              ? "border-cyan-400 text-cyan-300"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
         >
           Products
         </button>
       </div>
 
-      {error && <p className="text-red-600 mb-4">{error}</p>}
+      {error && (
+        <div className="mb-4 p-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm">
+          {error}
+        </div>
+      )}
 
       {activeTab === "users" && (
         <>
           {loading ? (
-            <p>Loading users...</p>
+            <div className="flex justify-center py-16">
+              <div className="w-8 h-8 border-2 border-cyan-500 border-t-transparent rounded-full animate-spin" />
+            </div>
           ) : (
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="text-left border-b">
-                  <th className="py-2">Name</th>
-                  <th className="py-2">Email</th>
-                  <th className="py-2">Role</th>
-                </tr>
-              </thead>
-              <tbody>
-                {users.map((u) => (
-                  <tr key={u._id} className="border-b">
-                    <td className="py-2">{u.name}</td>
-                    <td className="py-2">{u.email}</td>
-                    <td className="py-2">
-                      <select
-                        value={u.role}
-                        onChange={(e) => handleRoleChange(u._id, e.target.value)}
-                        className="border p-1 rounded"
-                      >
-                        <option value="user">user</option>
-                        <option value="admin">admin</option>
-                      </select>
-                    </td>
+            <div className="bg-slate-900/70 border border-slate-800 rounded-xl overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="text-left border-b border-slate-800 text-xs uppercase tracking-wider text-slate-400">
+                    <th className="py-3.5 px-4">Name</th>
+                    <th className="py-3.5 px-4">Email</th>
+                    <th className="py-3.5 px-4">Role</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {users.map((u) => (
+                    <tr key={u._id} className="border-b border-slate-800/70 last:border-none">
+                      <td className="py-3 px-4 font-medium text-white">{u.name}</td>
+                      <td className="py-3 px-4 text-slate-400">{u.email}</td>
+                      <td className="py-3 px-4">
+                        <select
+                          value={u.role}
+                          onChange={(e) => handleRoleChange(u._id, e.target.value)}
+                          className="border rounded-lg px-2.5 py-1.5 text-xs"
+                        >
+                          <option value="user">user</option>
+                          <option value="admin">admin</option>
+                        </select>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           )}
         </>
       )}
 
       {activeTab === "products" && (
-        <p className="text-gray-500">
+        <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-8 text-slate-400 text-sm">
           Product management reuses the existing admin-gated Product CRUD endpoints
           (Phase 3.2) — build this UI following the same table + form pattern as Users above.
-        </p>
+        </div>
       )}
     </div>
   );

@@ -12,10 +12,8 @@ const ProductList = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // Local input value for search (separate from URL, so typing feels instant)
   const [searchInput, setSearchInput] = useState(searchParams.get("search") || "");
 
-  // Debounce: only update the URL's `search` param 500ms after typing stops
   useEffect(() => {
     const timer = setTimeout(() => {
       const params = new URLSearchParams(searchParams);
@@ -24,14 +22,13 @@ const ProductList = () => {
       } else {
         params.delete("search");
       }
-      params.set("page", "1"); // reset to page 1 on a new search
+      params.set("page", "1");
       setSearchParams(params);
     }, 500);
 
-    return () => clearTimeout(timer); // cancel the previous timer if user keeps typing
+    return () => clearTimeout(timer);
   }, [searchInput]);
 
-  // Fetch products whenever the URL's query params change
   useEffect(() => {
     const fetchProducts = async () => {
       try {
@@ -68,22 +65,25 @@ const ProductList = () => {
   const currentPage = Number(searchParams.get("page")) || 1;
 
   return (
-    <div className="p-8">
-      <h1 className="text-2xl font-bold mb-6">Browse Products</h1>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div className="mb-8">
+        <h1 className="text-3xl font-bold text-white">Browse Components</h1>
+        <p className="text-slate-400 text-sm mt-1">Search and filter PC hardware across 8 categories.</p>
+      </div>
 
       {/* Filter Controls */}
-      <div className="flex flex-wrap gap-4 mb-6">
+      <div className="flex flex-wrap gap-3 mb-8 bg-slate-900/60 border border-slate-800 p-4 rounded-xl">
         <input
           type="text"
-          placeholder="Search products..."
+          placeholder="Search by component name..."
           value={searchInput}
           onChange={(e) => setSearchInput(e.target.value)}
-          className="border p-2 rounded flex-1 min-w-[200px]"
+          className="border rounded-lg px-3.5 py-2.5 text-sm flex-1 min-w-[220px]"
         />
         <select
           value={searchParams.get("category") || ""}
           onChange={handleCategoryChange}
-          className="border p-2 rounded"
+          className="border rounded-lg px-3.5 py-2.5 text-sm min-w-[180px]"
         >
           <option value="">All Categories</option>
           {CATEGORIES.map((cat) => (
@@ -92,8 +92,19 @@ const ProductList = () => {
         </select>
       </div>
 
-      {loading && <p className="text-center">Loading products...</p>}
-      {error && <p className="text-center text-red-600">{error}</p>}
+      {loading && (
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          {Array.from({ length: 8 }).map((_, idx) => (
+            <div key={idx} className="h-72 rounded-xl bg-slate-900/60 border border-slate-800 animate-pulse" />
+          ))}
+        </div>
+      )}
+
+      {error && (
+        <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-center">
+          {error}
+        </div>
+      )}
 
       {!loading && !error && (
         <>
@@ -104,27 +115,33 @@ const ProductList = () => {
           </div>
 
           {products.length === 0 && (
-            <p className="text-center text-gray-500 mt-8">No products found.</p>
+            <div className="text-center py-16 border border-dashed border-slate-800 rounded-xl mt-4">
+              <p className="text-slate-400">No products match your current filters.</p>
+            </div>
           )}
 
           {/* Pagination */}
-          <div className="flex justify-center gap-2 mt-8">
-            <button
-              disabled={currentPage <= 1}
-              onClick={() => goToPage(currentPage - 1)}
-              className="px-3 py-1 border rounded disabled:opacity-40"
-            >
-              Previous
-            </button>
-            <span className="px-3 py-1">Page {currentPage} of {totalPages}</span>
-            <button
-              disabled={currentPage >= totalPages}
-              onClick={() => goToPage(currentPage + 1)}
-              className="px-3 py-1 border rounded disabled:opacity-40"
-            >
-              Next
-            </button>
-          </div>
+          {totalPages > 1 && (
+            <div className="flex justify-center items-center gap-3 mt-10">
+              <button
+                disabled={currentPage <= 1}
+                onClick={() => goToPage(currentPage - 1)}
+                className="px-4 py-2 text-sm font-medium bg-slate-900 border border-slate-800 rounded-lg hover:border-slate-700 disabled:opacity-40 transition-colors"
+              >
+                Previous
+              </button>
+              <span className="text-sm text-slate-400 px-2">
+                Page <span className="text-white font-semibold">{currentPage}</span> of {totalPages}
+              </span>
+              <button
+                disabled={currentPage >= totalPages}
+                onClick={() => goToPage(currentPage + 1)}
+                className="px-4 py-2 text-sm font-medium bg-slate-900 border border-slate-800 rounded-lg hover:border-slate-700 disabled:opacity-40 transition-colors"
+              >
+                Next
+              </button>
+            </div>
+          )}
         </>
       )}
     </div>
